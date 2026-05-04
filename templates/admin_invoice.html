@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice #{{ order.id }} - BloodOra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-teal: #00a99d;
+            --dark-navy: #0b3d59;
+            --light-bg: #f8fafc;
+            --text-gray: #475569;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f1f5f9;
+            padding: 20px 0;
+            -webkit-print-color-adjust: exact !important; /* প্রিন্টে কালার ঠিক রাখার জন্য */
+            print-color-adjust: exact !important;
+        }
+
+        .invoice-wrapper {
+            width: 210mm;
+            min-height: 297mm;
+            background: white;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* Header Area */
+        .top-accent {
+            background-color: var(--primary-teal) !important;
+            height: 135px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            color: white !important;
+        }
+
+        .pharmacy-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .brand-logo-img {
+            height: 85px;
+            width: auto;
+            display: block;
+        }
+
+        .tagline {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: white !important;
+        }
+
+        .contact-header {
+            text-align: right;
+            font-size: 12px;
+            line-height: 1.5;
+            color: white !important;
+        }
+
+        /* Title Area */
+        .invoice-title-area {
+            padding: 20px 40px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .real-title {
+            color: var(--dark-navy) !important;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        /* Billing Section */
+        .header-info {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            padding: 15px 40px;
+            gap: 30px;
+        }
+
+        .info-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            color: var(--primary-teal) !important;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            font-weight: 900;
+        }
+
+        .info-card p { font-size: 12px; color: var(--text-gray) !important; }
+
+        /* Table Design */
+        .items-container { padding: 10px 40px; flex-grow: 1; }
+        
+        table { width: 100%; border-collapse: collapse; }
+        
+        thead tr { background-color: var(--dark-navy) !important; color: white !important; }
+        
+        th {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            padding: 12px;
+            text-align: left;
+            color: white !important;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 12px;
+            color: var(--dark-navy) !important;
+            font-weight: 600;
+        }
+
+        .row-alt { background-color: var(--light-bg) !important; }
+
+        /* Summary Area */
+        .summary-section {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 40px;
+        }
+
+        .totals-box { width: 240px; }
+        
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--dark-navy) !important;
+        }
+
+        .grand-total-box {
+            margin-top: 8px;
+            padding: 12px;
+            background-color: var(--primary-teal) !important;
+            color: white !important;
+            border-radius: 4px;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 900;
+        }
+
+        /* Signatures */
+        .signature-area {
+            padding: 40px 40px 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .sig-block { text-align: center; width: 170px; }
+        .sig-line { border-top: 1.5px solid var(--dark-navy); margin-bottom: 5px; }
+        .sig-block span { font-size: 10px; font-weight: 900; color: var(--dark-navy) !important; text-transform: uppercase; }
+
+        /* Footer Bar */
+        .page-footer {
+            background-color: var(--dark-navy) !important;
+            color: white !important;
+            padding: 12px 40px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+        }
+
+        /* Print Controls */
+        .no-print-zone {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .btn-print {
+            padding: 12px 25px;
+            background: var(--dark-navy);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* PRINT SETTINGS */
+        @media print {
+            @page {
+                size: A4;
+                margin: 0; /* ব্রাউজার মার্জিন জিরো করে দেয় */
+            }
+            body { background: white; padding: 0; margin: 0; }
+            .no-print-zone { display: none; }
+            .invoice-wrapper {
+                box-shadow: none;
+                width: 100%;
+                height: 100%;
+                margin: 0;
+            }
+            /* নিশ্চিত করে যেন প্রিন্টে ব্যাকগ্রাউন্ড আসে */
+            .top-accent, thead tr, .grand-total-box, .page-footer {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="no-print-zone">
+        <button class="btn-print" onclick="window.print()">
+            <i class="fas fa-print"></i> PRINT INVOICE
+        </button>
+    </div>
+
+    <div class="invoice-wrapper">
+        <header class="top-accent">
+            <div class="pharmacy-brand">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="BloodOra" class="brand-logo-img">
+                <span class="tagline">Pharmacy & Healthcare</span>
+            </div>
+            <div class="contact-header">
+                <p><i class="fas fa-phone-alt"></i> +8801709202140</p>
+                <p><i class="fas fa-envelope"></i> info.bloodora@gmail.com</p>
+                <p><i class="fas fa-globe"></i> bloodora.site</p>
+            </div>
+        </header>
+
+        <div class="invoice-title-area">
+            <div class="real-title">INVOICE</div>
+            <div style="text-align: right;">
+                <p style="font-size: 12px; font-weight: 900; color: var(--dark-navy);">#{{ order.id }}</p>
+                <p style="font-size: 11px; color: var(--text-gray);">DATE: {{ order.created_at.strftime('%d/%m/%Y') }}</p>
+            </div>
+        </div>
+
+        <section class="header-info">
+            <div class="info-card">
+                <h3>Billed To:</h3>
+                <p><strong>{{ customer_name }}</strong></p>
+                <p>{{ order.delivery_address }}</p>
+                <p>Contact: {{ customer_phone }}</p>
+            </div>
+            <div class="info-card" style="text-align: right;">
+                <h3>Store Info:</h3>
+                <p><strong>BloodOra Pharmacy</strong></p>
+                <p>Kalai, Rajshahi, BD</p>
+                <p>24/7 Service Available</p>
+            </div>
+        </section>
+
+        <div class="items-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 8%;">SL.</th>
+                        <th style="width: 52%;">Description</th>
+                        <th style="text-align: center;">Price</th>
+                        <th style="text-align: center;">Qty</th>
+                        <th style="text-align: right;">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order.items %}
+                    <tr class="{{ loop.cycle('', 'row-alt') }}">
+                        <td>{{ loop.index }}</td>
+                        <td>{{ item.product_name }}</td>
+                        <td style="text-align: center;">৳{{ "%.2f"|format(item.price) }}</td>
+                        <td style="text-align: center;">{{ item.quantity }}</td>
+                        <td style="text-align: right;">৳{{ "%.2f"|format(item.price * item.quantity) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <section class="summary-section">
+            <div style="width: 50%; font-size: 10px; color: var(--text-gray);">
+                <p><strong>Status: PAID (Online)</strong></p>
+                <p style="margin-top: 5px;">* Please keep this invoice for your records.</p>
+                <p>* Returns must be made within 24 hours.</p>
+            </div>
+            <div class="totals-box">
+                <div class="total-row">
+                    <span>Subtotal:</span>
+                    <span>৳{{ "%.2f"|format(order.total_amount - (order.delivery_charge or 0)) }}</span>
+                </div>
+                <div class="total-row">
+                    <span>Delivery:</span>
+                    <span>৳{{ "%.2f"|format(order.delivery_charge or 0) }}</span>
+                </div>
+                <div class="grand-total-box">
+                    <span>Grand Total:</span>
+                    <span>৳{{ "%.2f"|format(order.total_amount) }}</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="signature-area">
+            <div class="sig-block">
+                <div class="sig-line"></div>
+                <span>Customer Signature</span>
+            </div>
+            <div class="sig-block">
+                <div class="sig-line"></div>
+                <span>Authorized Sign</span>
+            </div>
+        </div>
+
+        <footer class="page-footer">
+            <div>bloodora.site</div>
+            <div>fb.com/bloodora</div>
+            <div>Powered by BloodOra</div>
+        </footer>
+    </div>
+
+</body>
+</html>

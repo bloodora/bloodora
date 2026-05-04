@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile - {{ settings.site_name if settings else 'LifeFlow' }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0"><i class="fas fa-user-edit me-2"></i>Edit Profile</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data" action="{{ url_for('edit_profile') }}">
+                    
+                    <!-- Profile Picture -->
+                    <div class="text-center mb-4">
+                        {% if current_user.image_file == 'default.jpg' %}
+                            <img src="https://ui-avatars.com/api/?background=random&name={{ current_user.name }}&size=150" 
+                                 class="rounded-circle mb-3" alt="Profile" style="width: 150px; height: 150px; object-fit: cover;">
+                        {% else %}
+                            <img src="{{ url_for('uploaded_file', filename=current_user.image_file) }}" 
+                                 class="rounded-circle mb-3" alt="Profile" style="width: 150px; height: 150px; object-fit: cover;">
+                        {% endif %}
+                        <div class="mb-3">
+                            <label class="form-label">Change Profile Picture</label>
+                            <input type="file" class="form-control" name="profile_pic" accept="image/*">
+                            <small class="text-muted">Upload a new profile picture (JPG, PNG, GIF)</small>
+                        </div>
+                    </div>
+
+                    <h5 class="text-danger border-bottom pb-2 mb-3">
+                        <i class="fas fa-id-card me-2"></i>Personal Information
+                    </h5>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" name="name" value="{{ current_user.name }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="text" class="form-control" name="phone" value="{{ current_user.phone }}" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Date of Birth *</label>
+                            <input type="date" class="form-control" name="date_of_birth" 
+                                   value="{{ current_user.date_of_birth.strftime('%Y-%m-%d') if current_user.date_of_birth else '' }}" required>
+                            <small class="text-muted">Must be 18+ years old to donate blood</small>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Age (Auto-calculated)</label>
+                            <input type="text" class="form-control bg-light" value="{{ current_user.age }} years" readonly>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Birth Certificate Number (Optional)</label>
+                        <input type="text" class="form-control" name="birth_certificate" 
+                               value="{{ current_user.birth_certificate_number or '' }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Address Holding/House No.</label>
+                        <input type="text" class="form-control" name="holding" 
+                               value="{{ current_user.address_holding or '' }}">
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Note:</strong> You must be <strong>18+ years old</strong> to be eligible for blood donation.
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            <i class="fas fa-save me-2"></i>Update Profile
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer">
+                <a href="{{ url_for('my_profile') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-times me-2"></i>Cancel
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

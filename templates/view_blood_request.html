@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+
+{% block title %}{{ request.blood_group }} Request - BloodOra{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --primary-red: #d32f2f;
+        --deep-blood: #8b0000;
+        --glass-bg: rgba(255, 255, 255, 0.95);
+        --status-success: #2e7d32;
+    }
+
+    /* Professional Background & Typography */
+    body { background-color: #f4f7f6; font-family: 'Inter', system-ui, sans-serif; }
+    
+    .request-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        overflow: hidden;
+        background: white;
+    }
+
+    /* Wonderful Header */
+    .hero-section {
+        background: linear-gradient(135deg, var(--deep-blood) 0%, var(--primary-red) 100%);
+        padding: 40px 30px;
+        color: white;
+        position: relative;
+    }
+
+    .blood-badge-lg {
+        background: white;
+        color: var(--primary-red);
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        font-weight: 800;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Status Tracker */
+    .status-tracker {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 30px;
+        padding: 20px;
+        background: #fff5f5;
+        border-radius: 15px;
+    }
+
+    .step { text-align: center; flex: 1; position: relative; font-size: 0.85rem; color: #888; }
+    .step.active { color: var(--primary-red); font-weight: bold; }
+    .step.active i { color: var(--primary-red); }
+
+    /* Wonderful Buttons */
+    .btn-communication {
+        border-radius: 12px;
+        padding: 12px 20px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-weight: 600;
+        border: none;
+    }
+
+    .btn-call {
+        background: linear-gradient(45deg, #28a745, #218838);
+        color: white;
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+    }
+    
+    .btn-email {
+        background: linear-gradient(45deg, #007bff, #0056b3);
+        color: white;
+        box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+    }
+
+    .btn-communication:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        color: white;
+    }
+
+    /* Pulse for Urgency */
+    .pulse-red {
+        animation: pulse-red-effect 2s infinite;
+        border-radius: 50%;
+    }
+
+    @keyframes pulse-red-effect {
+        0% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.7); }
+        70% { box-shadow: 0 0 0 15px rgba(211, 47, 47, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); }
+    }
+</style>
+
+<div class="container py-5">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('home') }}" class="text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('blood_requests') }}" class="text-decoration-none">Requests</a></li>
+            <li class="breadcrumb-item active">Case #{{ request.id }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <!-- Left Column: Details -->
+        <div class="col-lg-8">
+            <div class="request-card">
+                <!-- Hero Header -->
+                <div class="hero-section d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="badge bg-white text-danger mb-2 px-3 py-2 uppercase fw-bold">Blood Request</span>
+                        <h2 class="display-6 fw-bold mb-0">Needed for {{ request.patient_name }}</h2>
+                        <p class="opacity-75 mb-0"><i class="fas fa-map-marker-alt"></i> {{ request.location_district }}, {{ request.location_division }}</p>
+                    </div>
+                    <div class="blood-badge-lg {% if request.is_urgent %}pulse-red{% endif %}">
+                        {{ request.blood_group }}
+                    </div>
+                </div>
+
+                <div class="p-4 p-md-5">
+                    <!-- Status Line -->
+                    <div class="status-tracker">
+                        <div class="step active"><i class="fas fa-file-medical d-block mb-1"></i> Requested</div>
+                        <div class="step {% if request.is_fulfilled %}active{% endif %}">
+                            <i class="fas fa-dna d-block mb-1"></i> Matching
+                        </div>
+                        <div class="step {% if request.is_fulfilled %}active{% endif %}">
+                            <i class="fas fa-check-circle d-block mb-1"></i> Fulfilled
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Patient Data -->
+                        <div class="col-md-6 mb-4">
+                            <h5 class="text-uppercase small fw-bold text-muted mb-3">Patient Details</h5>
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-light p-3 rounded-circle me-3"><i class="fas fa-user-injured text-danger"></i></div>
+                                <div>
+                                    <div class="small text-muted">Relation</div>
+                                    <div class="fw-bold">{{ request.patient_relation }}</div>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <div class="bg-light p-3 rounded-circle me-3"><i class="fas fa-vial text-danger"></i></div>
+                                <div>
+                                    <div class="small text-muted">Quantity Needed</div>
+                                    <div class="fw-bold text-danger">{{ request.quantity }} Unit(s)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hospital Data -->
+                        <div class="col-md-6 mb-4">
+                            <h5 class="text-uppercase small fw-bold text-muted mb-3">Medical Facility</h5>
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-light p-3 rounded-circle me-3"><i class="fas fa-hospital text-primary"></i></div>
+                                <div>
+                                    <div class="small text-muted">Hospital</div>
+                                    <div class="fw-bold">{{ request.hospital_name }}</div>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <div class="bg-light p-3 rounded-circle me-3"><i class="fas fa-map-signs text-primary"></i></div>
+                                <div>
+                                    <div class="small text-muted">Full Address</div>
+                                    <div class="small fw-medium">{{ request.hospital_address }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if request.additional_info %}
+                    <div class="bg-light p-4 rounded-4 border-start border-danger border-4">
+                        <h6 class="fw-bold mb-2"><i class="fas fa-quote-left me-2 text-danger"></i>Additional Note</h6>
+                        <p class="mb-0 text-secondary italic">{{ request.additional_info }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Sidebar Action Center -->
+        <div class="col-lg-4">
+            <!-- Urgency Alert -->
+            {% if request.is_urgent %}
+            <div class="alert alert-danger border-0 shadow-sm rounded-4 mb-4">
+                <h6 class="fw-bold"><i class="fas fa-bolt"></i> CRITICAL DEADLINE</h6>
+                <p class="small mb-0">Needed by: <strong>{{ request.needed_by.strftime('%d %B, %I:%M %p') }}</strong></p>
+                <hr>
+                <p class="small mb-0">{{ request.urgent_reason }}</p>
+            </div>
+            {% endif %}
+
+            <!-- Communication Hub -->
+            <div class="request-card p-4 mb-4">
+                <h5 class="fw-bold mb-4">Communication Hub</h5>
+                <p class="small text-muted">Contact <strong>{{ request.contact_person }}</strong> immediately if you can donate.</p>
+                
+                <div class="d-grid gap-3">
+                    <!-- Call Button -->
+                    <a href="tel:{{ request.contact_phone }}" class="btn btn-communication btn-call">
+                        <i class="fas fa-phone-alt"></i> 
+                        <span>{{ request.contact_phone }}</span>
+                    </a>
+
+                    <!-- Mailto Button (Professional Enhancement) -->
+                    {% if request.contact_email %}
+                    <a href="mailto:{{ request.contact_email }}?subject=Blood Donation for {{ request.patient_name }} (Ref: #{{ request.id }})&body=Hello {{ request.contact_person }}, I saw your blood request on BloodOra and I would like to help." 
+                       class="btn btn-communication btn-email">
+                        <i class="fas fa-envelope-open-text"></i>
+                        <span>Send Email</span>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Donation Action -->
+            <div class="request-card p-4">
+                <h5 class="fw-bold mb-3">Ready to Help?</h5>
+                {% if current_user.is_authenticated and current_user.can_donate_blood() and not request.is_fulfilled %}
+                <form method="POST" action="{{ url_for('fulfill_blood_request', request_id=request.id) }}">
+                    <button type="submit" class="btn btn-danger btn-lg w-100 py-3 fw-bold rounded-4 shadow" onclick="return confirm('Confirming will notify the patient. Proceed?')">
+                        <i class="fas fa-heartbeat me-2"></i> I CAN DONATE
+                    </button>
+                </form>
+                {% elif request.is_fulfilled %}
+                <div class="text-center py-3">
+                    <div class="display-6 text-success"><i class="fas fa-check-circle"></i></div>
+                    <div class="fw-bold text-success mt-2">REQUEST FULFILLED</div>
+                </div>
+                {% else %}
+                <div class="alert alert-secondary small rounded-3">
+                    <i class="fas fa-info-circle me-1"></i> Please <a href="{{ url_for('login') }}">login</a> or check eligibility to donate.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

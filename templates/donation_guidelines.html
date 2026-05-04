@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Donation Guidelines - {{ settings.site_name if settings else 'BloodOra' }}{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0"><i class="fas fa-clipboard-list me-2"></i>Blood Donation Guidelines</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-danger mb-4">Who Can Donate Blood?</h4>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card bg-light h-100">
+                                <div class="card-body">
+                                    <h5 class="text-success"><i class="fas fa-check-circle me-2"></i>Eligibility Criteria</h5>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-check text-success me-2"></i>Age: 18-65 years</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Weight: Minimum 50 kg (110 lbs)</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Hemoglobin: Minimum 12.5 g/dL</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Blood Pressure: Normal range</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Pulse Rate: 60-100 bpm</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Body Temperature: Normal</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-light h-100">
+                                <div class="card-body">
+                                    <h5 class="text-danger"><i class="fas fa-times-circle me-2"></i>Who Should Not Donate</h5>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-times text-danger me-2"></i>Cold or flu symptoms</li>
+                                        <li><i class="fas fa-times text-danger me-2"></i>Recent surgery or major illness</li>
+                                        <li><i class="fas fa-times text-danger me-2"></i>Pregnancy or breastfeeding</li>
+                                        <li><i class="fas fa-times text-danger me-2"></i>Recent tattoos or piercings</li>
+                                        <li><i class="fas fa-times text-danger me-2"></i>High-risk behaviors</li>
+                                        <li><i class="fas fa-times text-danger me-2"></i>Certain chronic diseases</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="text-danger mb-4">Before Donation</h4>
+                    <div class="alert alert-info">
+                        <h5><i class="fas fa-info-circle me-2"></i>Preparation Tips</h5>
+                        <ul class="mb-0">
+                            <li>Get a good night's sleep (7-8 hours)</li>
+                            <li>Eat a healthy meal rich in iron</li>
+                            <li>Drink plenty of water (extra 16 oz before donation)</li>
+                            <li>Avoid fatty foods before donation</li>
+                            <li>Wear comfortable clothing with sleeves that can be rolled up</li>
+                            <li>Bring your ID and donor card (if you have one)</li>
+                        </ul>
+                    </div>
+
+                    <h4 class="text-danger mb-4">During Donation</h4>
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <ol class="mb-0">
+                                        <li><strong>Registration:</strong> Show your ID and complete registration</li>
+                                        <li><strong>Health Screening:</strong> Answer confidential health questions and have vital signs checked</li>
+                                        <li><strong>Donation:</strong> The actual donation takes about 8-10 minutes</li>
+                                        <li><strong>Refreshment:</strong> Rest for 10-15 minutes and enjoy refreshments</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="text-danger mb-4">After Donation</h4>
+                    <div class="alert alert-success">
+                        <h5><i class="fas fa-heart me-2"></i>Post-Donation Care</h5>
+                        <ul class="mb-0">
+                            <li>Rest for 15 minutes and have refreshments</li>
+                            <li>Drink extra fluids for the next 24-48 hours</li>
+                            <li>Avoid heavy lifting or strenuous exercise for 24 hours</li>
+                            <li>Keep the bandage on for at least 5 hours</li>
+                            <li>If you feel dizzy, lie down with your feet up</li>
+                            <li>Eat healthy meals and avoid alcohol for 24 hours</li>
+                        </ul>
+                    </div>
+
+                    <h4 class="text-danger mb-4">Donation Frequency</h4>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <i class="fas fa-tint fa-3x text-danger mb-3"></i>
+                                    <h5>Whole Blood</h5>
+                                    <p class="mb-0">Every 56 days (8 weeks)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <i class="fas fa-flask fa-3x text-danger mb-3"></i>
+                                    <h5>Platelets</h5>
+                                    <p class="mb-0">Every 7 days, up to 24 times/year</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <i class="fas fa-vial fa-3x text-danger mb-3"></i>
+                                    <h5>Plasma</h5>
+                                    <p class="mb-0">Every 28 days, up to 13 times/year</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning mt-4">
+                        <h5><i class="fas fa-exclamation-triangle me-2"></i>Important Note</h5>
+                        <p class="mb-0">Always consult with our medical staff if you have any questions about your eligibility to donate. Your health and the safety of blood recipients are our top priorities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

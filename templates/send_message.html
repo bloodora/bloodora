@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Send Message - {{ settings.site_name if settings else 'BloodOra' }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0"><i class="fas fa-paper-plane me-2"></i>Send Message</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('send_message') }}">
+                    <div class="mb-3">
+                        <label class="form-label">Send To:</label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="message_type" id="admin" value="admin" checked>
+                            <label class="btn btn-outline-danger" for="admin">
+                                <i class="fas fa-user-shield me-2"></i>Admin (Support Team)
+                            </label>
+                            
+                            <input type="radio" class="btn-check" name="message_type" id="user" value="user">
+                            <label class="btn btn-outline-danger" for="user">
+                                <i class="fas fa-user me-2"></i>Specific User
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3" id="recipientEmail" style="display: none;">
+                        <label class="form-label">Recipient Email:</label>
+                        <input type="email" class="form-control" name="recipient_email" placeholder="user@example.com">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Subject:</label>
+                        <input type="text" class="form-control" name="subject" required placeholder="Message subject">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Message:</label>
+                        <textarea class="form-control" name="content" rows="6" required placeholder="Type your message here..."></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            <i class="fas fa-paper-plane me-2"></i>Send Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer">
+                <a href="{{ url_for('messages') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Messages
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+    document.querySelectorAll('input[name="message_type"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            const recipientEmail = document.getElementById('recipientEmail');
+            if (this.value === 'user') {
+                recipientEmail.style.display = 'block';
+            } else {
+                recipientEmail.style.display = 'none';
+            }
+        });
+    });
+</script>
+{% endblock %}
+{% endblock %}

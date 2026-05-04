@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+{% block title %}Request Blood - BloodOra{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow border-0">
+                <div class="card-header bg-danger text-white py-3">
+                    <h3 class="mb-0 text-center">
+                        <i class="fas fa-hand-holding-medical me-2"></i>Request Blood
+                    </h3>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('request_blood') }}">
+                        
+                        <!-- Patient Information -->
+                        <h5 class="text-danger mb-3 border-bottom pb-2">
+                            <i class="fas fa-user-injured me-2"></i>Patient Information
+                        </h5>
+                        
+                        <div class="mb-3">
+                            <label for="patient_name" class="form-label fw-semibold">Patient Name *</label>
+                            <input type="text" class="form-control" id="patient_name" name="patient_name" 
+                                   required placeholder="Enter patient's full name">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="blood_group" class="form-label fw-semibold">Blood Group *</label>
+                                <select class="form-select" id="blood_group" name="blood_group" required>
+                                    <option value="">Select Blood Group</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="hospital_name" class="form-label fw-semibold">Hospital Name *</label>
+                                <input type="text" class="form-control" id="hospital_name" name="hospital_name" 
+                                       required placeholder="e.g. Kalai Health Complex">
+                            </div>
+                        </div>
+
+                        <!-- Location Section -->
+                        <h5 class="text-danger mb-3 border-bottom pb-2 mt-4">
+                            <i class="fas fa-map-marker-alt me-2"></i>Location Details
+                        </h5>
+                        
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="division" class="form-label fw-semibold">Division *</label>
+                                <select class="form-select" id="division" name="division" required>
+                                    <option value="">Select Division</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="district" class="form-label fw-semibold">District *</label>
+                                <select class="form-select" id="district" name="district" required disabled>
+                                    <option value="">Select District</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="upazila" class="form-label fw-semibold">Upazila *</label>
+                                <select class="form-select" id="upazila" name="upazila" required disabled>
+                                    <option value="">Select Upazila</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Contact Information -->
+                        <h5 class="text-danger mb-3 border-bottom pb-2 mt-4">
+                            <i class="fas fa-phone-alt me-2"></i>Contact Information
+                        </h5>
+                        
+                        <div class="mb-3">
+                            <label for="needed_by" class="form-label fw-semibold">Needed By *</label>
+                            <input type="datetime-local" class="form-control" id="needed_by" name="needed_by" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="contact_person" class="form-label fw-semibold">Contact Person Name *</label>
+                                <input type="text" class="form-control" id="contact_person" name="contact_person" 
+                                       required placeholder="Your name">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="contact_phone" class="form-label fw-semibold">Contact Phone *</label>
+                                <input type="tel" class="form-control" id="contact_phone" name="contact_phone" 
+                                       required placeholder="017XXXXXXXX">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="contact_email" class="form-label fw-semibold">Contact Email</label>
+                            <input type="email" class="form-control" id="contact_email" name="contact_email" 
+                                   placeholder="optional@example.com">
+                        </div>
+
+                        <!-- Urgent Checkbox -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="is_urgent" name="is_urgent">
+                                <label class="form-check-label text-danger fw-semibold" for="is_urgent">
+                                    <i class="fas fa-exclamation-triangle me-1"></i>
+                                    This is an URGENT request
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>Submit Blood Request
+                            </button>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <a href="{{ url_for('blood_requests') }}" class="text-decoration-none">
+                                <i class="fas fa-arrow-left me-1"></i>View Existing Requests
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ JAVASCRIPT FOR CASCADING DROPDOWNS -->
+<script>
+// বাংলাদেশ এর সম্পূর্ণ ডেটা - হার্ডকোডেড
+const bangladeshData = {
+    "Barishal": {
+        "Barguna": ["Amtali", "Bamna", "Barguna Sadar", "Betagi", "Patharghata", "Taltali"],
+        "Barishal": ["Agailjhara", "Babuganj", "Bakerganj", "Banaripara", "Barishal Sadar", "Gournadi", "Hizla", "Mehendiganj", "Muladi", "Wazirpur"],
+        "Bhola": ["Bhola Sadar", "Burhanuddin", "Char Fasson", "Daulatkhan", "Lalmohan", "Manpura", "Tazumuddin"],
+        "Jhalokati": ["Jhalokati Sadar", "Kathalia", "Nalchity", "Rajapur"],
+        "Patuakhali": ["Bauphal", "Dashmina", "Dumki", "Galachipa", "Kalapara", "Mirzaganj", "Patuakhali Sadar", "Rangabali"],
+        "Pirojpur": ["Bhandaria", "Indurkani", "Kaukhali", "Mathbaria", "Nazirpur", "Nesarabad", "Pirojpur Sadar"]
+    },
+    "Chattogram": {
+        "Bandarban": ["Alikadam", "Bandarban Sadar", "Lama", "Naikhongchhari", "Ruma", "Rowangchhari", "Thanchi"],
+        "Brahmanbaria": ["Akhaura", "Ashuganj", "Bancharampur", "Bijoynagar", "Brahmanbaria Sadar", "Kasba", "Nabinagar", "Nasirnagar", "Sarail"],
+        "Chandpur": ["Chandpur Sadar", "Faridganj", "Haimchar", "Hajiganj", "Kachua", "Matlab Dakshin", "Matlab Uttar", "Shahrasti"],
+        "Chattogram": ["Anwara", "Banshkhali", "Boalkhali", "Chandanaish", "Fatikchhari", "Hathazari", "Karnaphuli", "Lohagara", "Mirsharai", "Patiya", "Rangunia", "Raozan", "Sandwip", "Satkania", "Sitakunda"],
+        "Cox's Bazar": ["Chakaria", "Cox's Bazar Sadar", "Kutubdia", "Maheshkhali", "Pekua", "Ramu", "Teknaf", "Ukhia"],
+        "Cumilla": ["Barura", "Brahmanpara", "Burichang", "Chandina", "Chauddagram", "Cumilla Sadar", "Cumilla Sadar Dakshin", "Daudkandi", "Debidwar", "Homna", "Laksam", "Meghna", "Monohorgonj", "Muradnagar", "Titas"],
+        "Feni": ["Chhagalnaiya", "Daganbhuiyan", "Feni Sadar", "Fulgazi", "Parshuram", "Sonagazi"],
+        "Khagrachhari": ["Dighinala", "Guimara", "Khagrachhari Sadar", "Lakshmichhari", "Mahalchhari", "Manikchhari", "Matiranga", "Panchhari", "Ramgarh"],
+        "Lakshmipur": ["Kamalnagar", "Lakshmipur Sadar", "Raipur", "Ramganj", "Ramgati"],
+        "Noakhali": ["Begumganj", "Chatkhil", "Companiganj", "Hatiya", "Kabirhat", "Noakhali Sadar", "Senbagh", "Sonaimuri", "Subarnachar"],
+        "Rangamati": ["Baghaichhari", "Barkal", "Belaichhari", "Juraichhari", "Kaptai", "Kaukhali", "Langadu", "Naniarchar", "Rajasthali", "Rangamati Sadar"]
+    },
+    "Dhaka": {
+        "Dhaka": ["Dhamrai", "Dohar", "Keraniganj", "Nawabganj", "Savar"],
+        "Faridpur": ["Alfadanga", "Bhanga", "Boalmari", "Charbhadrasan", "Faridpur Sadar", "Madhukhali", "Nagarkanda", "Sadarpur", "Saltha"],
+        "Gazipur": ["Gazipur Sadar", "Kaliakair", "Kaliganj", "Kapasia", "Sreepur"],
+        "Gopalganj": ["Gopalganj Sadar", "Kashiani", "Kotalipara", "Muksudpur", "Tungipara"],
+        "Kishoreganj": ["Austagram", "Bajitpur", "Bhairab", "Hossainpur", "Itna", "Karimganj", "Katiadi", "Kishoreganj Sadar", "Kuliarchar", "Mithamain", "Nikli", "Pakundia", "Tarail"],
+        "Madaripur": ["Kalkini", "Madaripur Sadar", "Rajoir", "Shibchar"],
+        "Manikganj": ["Daulatpur", "Ghior", "Harirampur", "Manikganj Sadar", "Saturia", "Shivalaya", "Singair"],
+        "Munshiganj": ["Gazaria", "Lohajang", "Munshiganj Sadar", "Sirajdikhan", "Sreenagar", "Tongibari"],
+        "Narayanganj": ["Araihazar", "Bandar", "Narayanganj Sadar", "Rupganj", "Sonargaon"],
+        "Narsingdi": ["Belabo", "Monohardi", "Narsingdi Sadar", "Palash", "Raipura", "Shibpur"],
+        "Rajbari": ["Baliakandi", "Goalandaghat", "Kalukhali", "Pangsha", "Rajbari Sadar"],
+        "Shariatpur": ["Bhedarganj", "Damudya", "Gosairhat", "Naria", "Shariatpur Sadar", "Zajira"],
+        "Tangail": ["Basail", "Bhuapur", "Delduar", "Dhanbari", "Ghatail", "Gopalpur", "Kalihati", "Madhupur", "Mirzapur", "Nagarpur", "Sakhipur", "Tangail Sadar"]
+    },
+    "Khulna": {
+        "Bagerhat": ["Bagerhat Sadar", "Chitalmari", "Fakirhat", "Kachua", "Mongla", "Morelganj", "Mollahat", "Rampal", "Sharankhola"],
+        "Chuadanga": ["Alamdanga", "Chuadanga Sadar", "Damurhuda", "Jibannagar"],
+        "Jessore": ["Abhaynagar", "Bagherpara", "Chaugachha", "Jhikargachha", "Jessore Sadar", "Keshabpur", "Manirampur", "Sharsha"],
+        "Jhenaidah": ["Harinakunda", "Jhenaidah Sadar", "Kaliganj", "Kotchandpur", "Maheshpur", "Shailkupa"],
+        "Khulna": ["Batiaghata", "Dacope", "Dighalia", "Dumuria", "Fultala", "Koyra", "Paikgachha", "Phultala", "Rupsa", "Terokhada"],
+        "Kushtia": ["Bheramara", "Daulatpur", "Khoksa", "Kumarkhali", "Kushtia Sadar", "Mirpur"],
+        "Magura": ["Magura Sadar", "Mohammadpur", "Shalikha", "Sreepur"],
+        "Meherpur": ["Gangni", "Meherpur Sadar", "Mujibnagar"],
+        "Narail": ["Kalia", "Lohagara", "Narail Sadar"],
+        "Satkhira": ["Assasuni", "Debhata", "Kalaroa", "Kaliganj", "Satkhira Sadar", "Shyamnagar", "Tala"]
+    },
+    "Mymensingh": {
+        "Jamalpur": ["Baksiganj", "Dewanganj", "Islampur", "Jamalpur Sadar", "Madarganj", "Melandaha", "Sarishabari"],
+        "Mymensingh": ["Bhaluka", "Dhobaura", "Fulbaria", "Gaffargaon", "Gauripur", "Haluaghat", "Ishwarganj", "Mymensingh Sadar", "Muktagachha", "Nandail", "Phulpur", "Trishal", "Tarakanda"],
+        "Netrokona": ["Atpara", "Barhatta", "Durgapur", "Khaliajuri", "Kalmakanda", "Kendua", "Madan", "Mohanganj", "Netrokona Sadar", "Purbadhala"],
+        "Sherpur": ["Jhenaigati", "Nakla", "Nalitabari", "Sherpur Sadar", "Sreebardi"]
+    },
+    "Rajshahi": {
+        "Bogura": ["Adamdighi", "Bogura Sadar", "Dhunat", "Dupchanchia", "Gabtali", "Kahaloo", "Nandigram", "Sariakandi", "Shajahanpur", "Sherpur", "Shibganj", "Sonatola"],
+        "Chapainawabganj": ["Bholahat", "Chapainawabganj Sadar", "Gomastapur", "Nachole", "Shibganj"],
+        "Joypurhat": ["Akkelpur", "Joypurhat Sadar", "Kalai", "Khetlal", "Panchbibi"],
+        "Naogaon": ["Atrai", "Badalgachhi", "Dhamoirhat", "Manda", "Mohadevpur", "Naogaon Sadar", "Niamatpur", "Patnitala", "Porsha", "Raninagar", "Sapahar"],
+        "Natore": ["Bagatipara", "Baraigram", "Gurudaspur", "Lalpur", "Natore Sadar", "Naldanga", "Singra"],
+        "Pabna": ["Atgharia", "Bera", "Bhangura", "Chatmohar", "Faridpur", "Ishwardi", "Pabna Sadar", "Santhia", "Sujanagar"],
+        "Rajshahi": ["Bagha", "Bagmara", "Charghat", "Durgapur", "Godagari", "Mohanpur", "Paba", "Puthia", "Rajshahi Sadar", "Tanore"],
+        "Sirajganj": ["Belkuchi", "Chauhali", "Kamarkhanda", "Kazipur", "Raiganj", "Shahjadpur", "Sirajganj Sadar", "Tarash", "Ullahpara"]
+    },
+    "Rangpur": {
+        "Dinajpur": ["Birampur", "Birganj", "Biral", "Bochaganj", "Chirirbandar", "Dinajpur Sadar", "Fulbari", "Ghoraghat", "Hakimpur", "Kaharole", "Khansama", "Nawabganj", "Parbatipur"],
+        "Gaibandha": ["Fulchhari", "Gaibandha Sadar", "Gobindaganj", "Palashbari", "Sadullapur", "Saghata", "Sundarganj"],
+        "Kurigram": ["Bhurungamari", "Char Rajibpur", "Chilmari", "Fulbari", "Kurigram Sadar", "Nageshwari", "Rajarhat", "Raomari", "Ulipur"],
+        "Lalmonirhat": ["Aditmari", "Hatibandha", "Kaliganj", "Lalmonirhat Sadar", "Patgram"],
+        "Nilphamari": ["Dimla", "Domar", "Jaldhaka", "Kishoreganj", "Nilphamari Sadar", "Syedpur"],
+        "Panchagarh": ["Atwari", "Boda", "Debiganj", "Panchagarh Sadar", "Tetulia"],
+        "Rangpur": ["Badarganj", "Gangachara", "Kaunia", "Mithapukur", "Pirgachha", "Pirganj", "Rangpur Sadar", "Taraganj"],
+        "Thakurgaon": ["Baliadangi", "Haripur", "Pirganj", "Ranisankail", "Thakurgaon Sadar"]
+    },
+    "Sylhet": {
+        "Habiganj": ["Ajmiriganj", "Bahubal", "Baniachong", "Chunarughat", "Habiganj Sadar", "Lakhai", "Madhabpur", "Nabiganj", "Shayestaganj"],
+        "Moulvibazar": ["Barlekha", "Juri", "Kamalganj", "Kulaura", "Moulvibazar Sadar", "Rajnagar", "Sreemangal"],
+        "Sunamganj": ["Bishwamvarpur", "Chhatak", "Derai", "Dharamapasha", "Dowarabazar", "Jagannathpur", "Jamalganj", "Madhyanagar", "Shalla", "Shantiganj", "Sunamganj Sadar", "Tahirpur"],
+        "Sylhet": ["Balaganj", "Beanibazar", "Bishwanath", "Companiganj", "Dakshin Surma", "Fenchuganj", "Golapganj", "Gowainghat", "Jaintiapur", "Kanaighat", "Osmaninagar", "Sylhet Sadar", "Zakiganj"]
+    }
+};
+
+// পেজ লোড হওয়ার পর রান করবে
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('✅ Blood Request Page Loaded!');
+    
+    const divisionSelect = document.getElementById('division');
+    const districtSelect = document.getElementById('district');
+    const upazilaSelect = document.getElementById('upazila');
+    
+    // Division ড্রপডাউন পপুলেট করুন
+    for (let divisionName in bangladeshData) {
+        let option = document.createElement('option');
+        option.value = divisionName;
+        option.textContent = divisionName;
+        divisionSelect.appendChild(option);
+    }
+    console.log('✅ Added', Object.keys(bangladeshData).length, 'divisions');
+    
+    // Division পরিবর্তন হলে
+    divisionSelect.addEventListener('change', function() {
+        const selectedDivision = this.value;
+        
+        // District এবং Upazila রিসেট করুন
+        districtSelect.innerHTML = '<option value="">Select District</option>';
+        upazilaSelect.innerHTML = '<option value="">Select Upazila</option>';
+        upazilaSelect.disabled = true;
+        
+        if (selectedDivision && bangladeshData[selectedDivision]) {
+            // District গুলো যোগ করুন
+            for (let districtName in bangladeshData[selectedDivision]) {
+                let option = document.createElement('option');
+                option.value = districtName;
+                option.textContent = districtName;
+                districtSelect.appendChild(option);
+            }
+            districtSelect.disabled = false;
+            console.log('✅ Loaded districts for', selectedDivision);
+        } else {
+            districtSelect.disabled = true;
+        }
+    });
+    
+    // District পরিবর্তন হলে
+    districtSelect.addEventListener('change', function() {
+        const selectedDivision = divisionSelect.value;
+        const selectedDistrict = this.value;
+        
+        // Upazila রিসেট করুন
+        upazilaSelect.innerHTML = '<option value="">Select Upazila</option>';
+        
+        if (selectedDivision && selectedDistrict && bangladeshData[selectedDivision][selectedDistrict]) {
+            // Upazila গুলো যোগ করুন
+            bangladeshData[selectedDivision][selectedDistrict].forEach(function(upazilaName) {
+                let option = document.createElement('option');
+                option.value = upazilaName;
+                option.textContent = upazilaName;
+                upazilaSelect.appendChild(option);
+            });
+            upazilaSelect.disabled = false;
+            console.log('✅ Loaded upazilas for', selectedDistrict);
+        } else {
+            upazilaSelect.disabled = true;
+        }
+    });
+});
+</script>
+{% endblock %}

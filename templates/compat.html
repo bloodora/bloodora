@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% block title %}Blood Compatibility - BloodOra{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4 text-danger">
+        <i class="fas fa-tint"></i> রক্তের গ্রুপ ও সামঞ্জস্যতা
+    </h2>
+    
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i> 
+        <strong>জরুরি তথ্য:</strong> রক্তদানের আগে অবশ্যই চিকিৎসকের পরামর্শ নিন। ভুল রক্ত গ্রহণ করলে মারাত্মক প্রতিক্রিয়া হতে পারে।
+    </div>
+
+    <!-- রক্তদান চার্ট -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="fas fa-hand-holding-heart"></i> রক্তদান চার্ট (Donation Chart)</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover text-center">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>রক্তের গ্রুপ</th>
+                                    <th>কাদের রক্ত দিতে পারবেন</th>
+                                    <th>কাদের থেকে রক্ত নিতে পারবেন</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>A+</strong></td>
+                                    <td>A+, AB+</td>
+                                    <td>A+, A-, O+, O-</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>O+</strong></td>
+                                    <td>O+, A+, B+, AB+</td>
+                                    <td>O+, O-</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>B+</strong></td>
+                                    <td>B+, AB+</td>
+                                    <td>B+, B-, O+, O-</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>AB+</strong></td>
+                                    <td>AB+</td>
+                                    <td>সব গ্রুপ (Universal Recipient)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>A-</strong></td>
+                                    <td>A+, A-, AB+, AB-</td>
+                                    <td>A-, O-</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>O-</strong></td>
+                                    <td>সব গ্রুপ (Universal Donor)</td>
+                                    <td>O-</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>B-</strong></td>
+                                    <td>B+, B-, AB+, AB-</td>
+                                    <td>B-, O-</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>AB-</strong></td>
+                                    <td>AB+, AB-</td>
+                                    <td>AB-, A-, B-, O-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- গুরুত্বপূর্ণ নিয়ম -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card border-success h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-check-circle"></i> রক্তদানের নিয়ম</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">✅ <strong>বয়স:</strong> ১৮-৬০ বছরের মধ্যে হতে হবে</li>
+                        <li class="list-group-item">✅ <strong>ওজন:</strong> কমপক্ষে ৫০ কেজি হতে হবে</li>
+                        <li class="list-group-item">✅ <strong>হিমোগ্লোবিন:</strong> ১২.৫ g/dL বা তার বেশি</li>
+                        <li class="list-group-item">✅ <strong>রক্তচাপ:</strong> স্বাভাবিক (৮০-১২০ mmHg)</li>
+                        <li class="list-group-item">✅ <strong>পালস:</strong> ৫০-১০০ বিট/মিনিট</li>
+                        <li class="list-group-item">✅ <strong>শেষ দানের পর:</strong> কমপক্ষে ৩ মাস বিরতি</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card border-warning h-100">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="fas fa-exclamation-triangle"></i> রক্তদান করা যাবে না যখন</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">❌ সাম্প্রতিক সময়ে জন্ডিস বা হেপাটাইটিস</li>
+                        <li class="list-group-item">❌ এইচআইভি/এইডস, সিফিলিস বা অন্যান্য সংক্রামক রোগ</li>
+                        <li class="list-group-item">❌ হৃদরোগ, ডায়াবেটিস (নিয়ন্ত্রণহীন), ক্যান্সার</li>
+                        <li class="list-group-item">❌ গর্ভাবস্থা বা প্রসবের ৬ মাসের মধ্যে</li>
+                        <li class="list-group-item">❌ সাম্প্রতিক সময়ে বড় সার্জারি বা ট্যাটু</li>
+                        <li class="list-group-item">❌ মাদক সেবন বা অ্যালকোহল আসক্তি</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rh ফ্যাক্টর ব্যাখ্যা -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-question-circle"></i> Rh ফ্যাক্টর কি?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-success"><i class="fas fa-plus-circle"></i> Rh Positive (+)</h6>
+                            <p class="small text-muted">
+                                রক্তে Rh প্রোটিন থাকলে তাকে <strong>Rh Positive</strong> বলে। 
+                                বাংলাদেশে প্রায় ৮৫% মানুষের রক্ত গ্রুপ Rh Positive।
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-danger"><i class="fas fa-minus-circle"></i> Rh Negative (-)</h6>
+                            <p class="small text-muted">
+                                রক্তে Rh প্রোটিন না থাকলে তাকে <strong>Rh Negative</strong> বলে। 
+                                এটি বেশ বিরল, তাই Rh Negative রক্তের চাহিদা বেশি।
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-warning mt-3">
+                        <strong>⚠️ গর্ভাবস্থায় সতর্কতা:</strong> 
+                        যদি মায়ের রক্ত গ্রুপ Rh Negative হয় এবং বাবারটি Rh Positive হয়, 
+                        তবে গর্ভাবস্থায় বিশেষ যত্ন ও Anti-D ইনজেকশনের প্রয়োজন হতে পারে।
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- জরুরি যোগাযোগ -->
+    <div class="text-center">
+        <div class="card bg-light border-0">
+            <div class="card-body">
+                <h5 class="text-danger"><i class="fas fa-phone-alt"></i> জরুরি যোগাযোগ</h5>
+                <p class="mb-0">
+                    রক্তের প্রয়োজন হলে যোগাযোগ করুন: 
+                    <strong>+8801709202140</strong> 
+                    অথবা ইমেইল করুন: 
+                    <strong>info.bloodora@gmail.com</strong>
+                </p>
+                <small class="text-muted">
+                    <i class="fas fa-clock"></i> সেবা ২৪/৭ চালু | কলাই, রাজশাহী, বাংলাদেশ
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    table th, table td {
+        vertical-align: middle !important;
+        text-align: center !important;
+    }
+    .table td strong {
+        color: #dc3545;
+    }
+</style>
+{% endblock %}

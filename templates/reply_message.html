@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Reply Message - {{ settings.site_name if settings else 'BloodOra' }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0"><i class="fas fa-reply me-2"></i>Reply to Message</h4>
+            </div>
+            <div class="card-body">
+                <!-- Original Message -->
+                <div class="card bg-light mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ original.subject }}</h5>
+                        <p class="card-text text-muted">
+                            <i class="fas fa-user me-2"></i>From: {{ original.sender.name }}
+                            <br>
+                            <i class="fas fa-clock me-2"></i>{{ original.created_at.strftime('%Y-%m-%d %H:%M') }}
+                        </p>
+                        <hr>
+                        <p class="card-text">{{ original.content }}</p>
+                    </div>
+                </div>
+
+                <!-- Reply Form -->
+                <form method="POST" action="{{ url_for('reply_message', message_id=original.id) }}">
+                    <div class="mb-3">
+                        <label class="form-label">Your Reply:</label>
+                        <textarea class="form-control" name="content" rows="6" required placeholder="Type your reply here..."></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            <i class="fas fa-paper-plane me-2"></i>Send Reply
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer">
+                <a href="{{ url_for('messages') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-times me-2"></i>Cancel
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

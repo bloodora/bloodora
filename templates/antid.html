@@ -1,0 +1,355 @@
+{% extends "base.html" %}
+{% block title %}Anti-D Information - {{ settings.site_name if settings else 'BloodOra' }}{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4 text-danger">
+        <i class="fas fa-syringe"></i> Anti-D ইমিউনোগ্লোবুলিন তথ্য
+    </h2>
+    
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i> 
+        <strong>জরুরি তথ্য:</strong> Rh নেগেটিভ মায়ের জন্য এই তথ্য অত্যন্ত গুরুত্বপূর্ণ। গর্ভাবস্থায় ও প্রসবের পর Anti-D ইনজেকশন সম্পর্কে সচেতন থাকুন।
+    </div>
+
+    <!-- Anti-D কি? -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="fas fa-question-circle"></i> Anti-D ইমিউনোগ্লোবুলিন কি?</h5>
+                </div>
+                <div class="card-body">
+                    <p class="lead">
+                        <strong>Anti-D ইমিউনোগ্লোবুলিন</strong> হলো একটি বিশেষ ইনজেকশন যা <strong>Rh নেগেটিভ</strong> গর্ভবতী নারীদের দেওয়া হয়। 
+                        এটি মায়ের রক্তে উপস্থিত অ্যান্টিবডি তৈরি হওয়া থেকে বিরত রাখে, যা ভ্রূণের লোহিত রক্তকণিকাকে আক্রমণ করতে পারে।
+                    </p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6 class="text-success"><i class="fas fa-plus-circle"></i> Rh Positive (+)</h6>
+                                    <p class="small mb-0">
+                                        রক্তে <strong>Rh প্রোটিন</strong> থাকলে তাকে Rh Positive বলে। 
+                                        বাংলাদেশে প্রায় ৮৫% মানুষের রক্ত গ্রুপ Rh Positive।
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6 class="text-danger"><i class="fas fa-minus-circle"></i> Rh Negative (-)</h6>
+                                    <p class="small mb-0">
+                                        রক্তে <strong>Rh প্রোটিন</strong> না থাকলে তাকে Rh Negative বলে। 
+                                        এটি বিরল (প্রায় ১৫%), তাই বিশেষ যত্নের প্রয়োজন।
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- কারা Anti-D নেবেন? -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card border-success h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-check-circle"></i> কারা Anti-D নেবেন?</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">✅ <strong>Rh নেগেটিভ মা</strong> (A-, B-, AB-, O-)</li>
+                        <li class="list-group-item">✅ <strong>Rh পজিটিভ বাবার</strong> সন্তান ধারণ করলে</li>
+                        <li class="list-group-item">✅ <strong>গর্ভপাত</strong> বা মিসক্যারেজের পর</li>
+                        <li class="list-group-item">✅ <strong>এক্টোপিক প্রেগন্যান্সি</strong> (জরায়ুর বাইরে গর্ভ) হলে</li>
+                        <li class="list-group-item">✅ <strong>অ্যামনিওসেন্টেসিস</strong> বা সিভিএস টেস্টের পর</li>
+                        <li class="list-group-item">✅ <strong>পেটে আঘাত</strong> লাগলে গর্ভাবস্থায়</li>
+                        <li class="list-group-item">✅ <strong>প্রসবের পর</strong> যদি শিশুটি Rh পজিটিভ হয়</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card border-warning h-100">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="fas fa-clock"></i> কখন নেবেন?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="timeline">
+                        <div class="mb-3">
+                            <span class="badge bg-danger">২৮ সপ্তাহ</span>
+                            <p class="mb-0 mt-1">গর্ভাবস্থায় প্রতিরোধমূলক ডোজ</p>
+                        </div>
+                        <div class="mb-3">
+                            <span class="badge bg-danger">প্রসবের ৭২ ঘণ্টার মধ্যে</span>
+                            <p class="mb-0 mt-1">যদি শিশুটি Rh পজিটিভ হয়</p>
+                        </div>
+                        <div class="mb-3">
+                            <span class="badge bg-danger">মিসক্যারেজের ৭২ ঘণ্টার মধ্যে</span>
+                            <p class="mb-0 mt-1">যেকোনো গর্ভাবস্থা হারানোর ক্ষেত্রে</p>
+                        </div>
+                        <div class="mb-3">
+                            <span class="badge bg-danger">এক্টোপিক প্রেগন্যান্সির পর</span>
+                            <p class="mb-0 mt-1">জরায়ুর বাইরে গর্ভ হলে</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ডোজ ও পদ্ধতি -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-pills"></i> ডোজ ও প্রয়োগ পদ্ধতি</h5>
+                </div>
+                <div class="card-body">
+                    {% for info in antid_info %}
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-info-circle text-primary"></i> বিবরণ</h6>
+                            <p>{{ info.description }}</p>
+                            
+                            <h6><i class="fas fa-clock text-primary"></i> সময়সীমা</h6>
+                            <p>{{ info.timing }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-syringe text-primary"></i> ডোজ</h6>
+                            <p class="alert alert-light border">
+                                <strong>স্ট্যান্ডার্ড ডোজ:</strong> {{ info.dosage }}<br>
+                                <small class="text-muted">ইনট্রামাসকুলার ইনজেকশন হিসেবে প্রয়োগ</small>
+                            </p>
+                            
+                            <h6><i class="fas fa-exclamation-triangle text-warning"></i> সতর্কতা</h6>
+                            <ul class="small text-muted mb-0">
+                                <li>• শুধুমাত্র রেজিস্টার্ড চিকিৎসকের পরামর্শে নিন</li>
+                                <li>• ইনজেকশনের পর ৩০ মিনিট পর্যবেক্ষণে থাকুন</li>
+                                <li>• জ্বর, ফোলা বা অ্যালার্জি হলে দ্রুত হাসপাতালে যান</li>
+                            </ul>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- সম্ভাব্য পার্শ্বপ্রতিক্রিয়া -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="fas fa-exclamation-triangle"></i> সম্ভাব্য পার্শ্বপ্রতিক্রিয়া</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-success"><i class="fas fa-smile"></i> সাধারণ (হালকা)</h6>
+                            <ul class="list-unstyled small">
+                                <li>• ইনজেকশনের স্থানে সামান্য ব্যথা বা ফোলা</li>
+                                <li>• হালকা জ্বর বা মাথাব্যথা</li>
+                                <li>• ক্লান্তি বা দুর্বলতা</li>
+                                <li>• বমি বমি ভাব</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-danger"><i class="fas fa-frown"></i> গুরুতর (দ্রুত চিকিৎসক দেখান)</h6>
+                            <ul class="list-unstyled small">
+                                <li>• শ্বাসকষ্ট বা বুকে চাপ</li>
+                                <li>• মুখ, ঠোঁট বা গলা ফুলে যাওয়া</li>
+                                <li>• ত্বকে র‍্যাশ বা চুলকানি</li>
+                                <li>• অতিরিক্ত জ্বর (১০১°F এর বেশি)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-warning mt-3 mb-0">
+                        <strong>⚠️ নোট:</strong> Anti-D ইনজেকশন সাধারণত নিরাপদ। পার্শ্বপ্রতিক্রিয়া খুবই বিরল। 
+                        তবে কোনো অস্বস্তি হলে দ্রুত চিকিৎসকের পরামর্শ নিন।
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- বাংলাদেশে কোথায় পাবেন? -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-hospital"></i> বাংলাদেশে Anti-D কোথায় পাবেন?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-building"></i> সরকারি হাসপাতাল</h6>
+                            <ul class="list-unstyled small">
+                                <li>• ঢাকা মেডিকেল কলেজ হাসপাতাল</li>
+                                <li>• বঙ্গবন্ধু শেখ মুজিব মেডিকেল বিশ্ববিদ্যালয়</li>
+                                <li>• রাজশাহী মেডিকেল কলেজ হাসপাতাল</li>
+                                <li>• চট্টগ্রাম মেডিকেল কলেজ হাসপাতাল</li>
+                                <li>• সকল জেলা সদর হাসপাতাল</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-clinic-medical"></i> বেসরকারি হাসপাতাল</h6>
+                            <ul class="list-unstyled small">
+                                <li>• স্কয়ার হাসপাতাল, ঢাকা</li>
+                                <li>• এভারকেয়ার হাসপাতাল</li>
+                                <li>• ইউনাইটেড হাসপাতাল</li>
+                                <li>• ল্যাবএইড হাসপাতাল</li>
+                                <li>• স্থানীয় রেজিস্টার্ড ক্লিনিক</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-phone-alt"></i> জরুরি যোগাযোগ</h6>
+                            <ul class="list-unstyled small">
+                                <li>📞 <strong>হেল্পলাইন:</strong> ১৬২৬৩ (স্বাস্থ্য সেবা)</li>
+                                <li>📞 <strong>এমার্জেন্সি:</strong> ৯৯৯</li>
+                                <li>📧 <strong>ইমেইল:</strong> info.bloodora@gmail.com</li>
+                                <li>🌐 <strong>ওয়েব:</strong> bloodora.site</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-success mt-3 mb-0">
+                        <i class="fas fa-check-circle"></i> 
+                        <strong>খরচ:</strong> সরকারি হাসপাতালে প্রায় বিনামূল্যে অথবা নামমাত্র মূল্যে। 
+                        বেসরকারি হাসপাতালে ৫০০-২০০০ টাকা (ডোজ ও ব্র্যান্ড ভেদে)।
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- প্রায়শই জিজ্ঞাসিত প্রশ্ন -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="fas fa-question"></i> প্রায়শই জিজ্ঞাসিত প্রশ্ন (FAQ)</h5>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="antidFAQ">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    <strong>Q1:</strong> Anti-D ইনজেকশন কি বাচ্চার জন্য নিরাপদ?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#antidFAQ">
+                                <div class="accordion-body">
+                                    <strong>উত্তর:</strong> হ্যাঁ, Anti-D ইনজেকশন সম্পূর্ণ নিরাপদ। এটি মায়ের রক্তে অ্যান্টিবডি তৈরি হওয়া থেকে বিরত রাখে, 
+                                    যা ভ্রূণের জন্য ক্ষতিকর হতে পারে। বিশ্ব স্বাস্থ্য সংস্থা (WHO) এটি অনুমোদন করেছে।
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    <strong>Q2:</strong> একাধিক গর্ভাবস্থায় কি বারবার Anti-D নিতে হবে?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#antidFAQ">
+                                <div class="accordion-body">
+                                    <strong>উত্তর:</strong> হ্যাঁ, প্রতিটি গর্ভাবস্থায় আলাদাভাবে Anti-D নিতে হবে। 
+                                    সাধারণত ২৮ সপ্তাহে একটি ডোজ এবং প্রসবের পর (যদি শিশুটি Rh পজিটিভ হয়) আরেকটি ডোজ।
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    <strong>Q3:</strong> ৭২ ঘণ্টার পরে Anti-D নিলে কি হবে?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#antidFAQ">
+                                <div class="accordion-body">
+                                    <strong>উত্তর:</strong> ৭২ ঘণ্টার মধ্যে নেওয়া সবচেয়ে কার্যকর। তবে ১০ দিন পর্যন্ত নেওয়া যেতে পারে, 
+                                    যদিও কার্যকারিতা কিছুটা কমে যেতে পারে। দেরি হলেও চিকিৎসকের পরামর্শ নিন।
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    <strong>Q4:</strong> Anti-D নেওয়ার পর কি বুকের দুধ খাওয়ানো যাবে?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#antidFAQ">
+                                <div class="accordion-body">
+                                    <strong>উত্তর:</strong> হ্যাঁ, সম্পূর্ণ নিরাপদ। Anti-D ইমিউনোগ্লোবুলিন বুকের দুধের মাধ্যমে শিশুর শরীরে যায় না। 
+                                    আপনি স্বাভাবিকভাবে বুকের দুধ খাওয়াতে পারবেন।
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- জরুরি নোট -->
+    <div class="alert alert-danger text-center">
+        <i class="fas fa-exclamation-triangle fa-2x mb-2"></i>
+        <h5>জরুরি সতর্কতা</h5>
+        <p class="mb-0">
+            এই তথ্য শুধুমাত্র শিক্ষামূলক উদ্দেশ্যে। <strong>কখনোই চিকিৎসকের পরামর্শ ছাড়া Anti-D ইনজেকশন নেবেন না।</strong><br>
+            ব্যক্তিগত চিকিৎসা পরামর্শের জন্য আপনার গাইনোকোলজিস্ট বা রেজিস্টার্ড চিকিৎসকের সাথে যোগাযোগ করুন।
+        </p>
+    </div>
+
+    <!-- যোগাযোগ -->
+    <div class="text-center mt-4">
+        <div class="card bg-light border-0">
+            <div class="card-body">
+                <h5 class="text-danger"><i class="fas fa-phone-alt"></i> জরুরি সহায়তা</h5>
+                <p class="mb-0">
+                    প্রশ্ন বা সহায়তার জন্য যোগাযোগ করুন: 
+                    <strong>+8801709202140</strong> 
+                    অথবা ইমেইল করুন: 
+                    <strong>info.bloodora@gmail.com</strong>
+                </p>
+                <small class="text-muted">
+                    <i class="fas fa-clock"></i> সেবা ২৪/৭ চালু | কলাই, রাজশাহী, বাংলাদেশ
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .timeline {
+        position: relative;
+        padding-left: 20px;
+    }
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 10px;
+        bottom: 10px;
+        width: 2px;
+        background: #dc3545;
+    }
+    .timeline .badge {
+        position: relative;
+        z-index: 1;
+    }
+    .accordion-button:not(.collapsed) {
+        background-color: #fff5f5;
+        color: #dc3545;
+    }
+</style>
+{% endblock %}

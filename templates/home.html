@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% block title %}BloodOra - Blood Donation Network{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="mb-3">Donate Blood, Save Lives <i class="fas fa-heart" style="color: #ff4757;"></i></h1>
+                <p class="lead mb-4">Bangladesh's Smart Blood Donation Platform</p>
+                <div class="d-flex gap-3">
+                    <a href="{{ url_for('request_blood') }}" class="btn btn-light btn-lg fw-bold">
+                        <i class="fas fa-plus-circle me-2"></i>Request Blood
+                    </a>
+                    <a href="{{ url_for('donors') }}" class="btn btn-outline-light btn-lg fw-bold">
+                        <i class="fas fa-users me-2"></i>Find Donors
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="container mb-5">
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h3>{{ total_donors }}</h3>
+                <p>Verified Donors</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h3>{{ urgent_requests }}</h3>
+                <p>Urgent Cases</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h3>64</h3>
+                <p>Districts</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h3>8</h3>
+                <p>Blood Groups</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Notice Section -->
+{% if notice %}
+<div class="container mb-4">
+    <div class="alert alert-danger fw-bold">
+        <i class="fas fa-bullhorn me-2"></i>Notice: {{ notice.content }}
+    </div>
+</div>
+{% endif %}
+
+<!-- Urgent Requests Section -->
+{% if recent_requests %}
+<section class="container mb-5">
+    <h2 class="text-center mb-4" style="color: #e31b23;">
+        <i class="fas fa-exclamation-triangle me-2"></i>Urgent Blood Requests
+    </h2>
+    <div class="row g-4">
+        {% for req in recent_requests if req.is_urgent and not req.is_fulfilled %}
+        <div class="col-md-4">
+            <div class="card h-100 border-danger">
+                <div class="card-header bg-danger text-white">
+                    <i class="fas fa-ambulance me-2"></i>URGENT
+                </div>
+                <div class="card-body">
+                    <h4 class="card-title text-danger">{{ req.blood_group }} Needed</h4>
+                    <p class="card-text">
+                        <strong>Patient:</strong> {{ req.patient_name }}<br>
+                        <strong>Location:</strong> {{ req.hospital_name }}, {{ req.location_district }}<br>
+                        <strong>Needed by:</strong> {{ req.needed_by.strftime('%d %b, %I:%M %p') }}
+                    </p>
+                </div>
+                <div class="card-footer bg-white">
+                    <a href="{{ url_for('blood_requests', request_id=req.id) }}" class="btn btn-danger w-100">
+                        <i class="fas fa-hand-holding-medical me-2"></i>View & Help
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+        <a href="{{ url_for('blood_requests', urgent='true') }}" class="btn btn-outline-danger">
+            View All Urgent Requests <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+    </div>
+</section>
+{% endif %}
+
+<!-- How It Works Section -->
+<section class="container mb-5">
+    <h2 class="text-center mb-5" style="color: #2c3e50;">
+        <i class="fas fa-cogs me-2"></i>How BloodOra Works
+    </h2>
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h3>Register</h3>
+                <p>Create your profile. Donors must be 18+.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h3>Get Verified</h3>
+                <p>Admin verifies donors for safety.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h3>Find/Request</h3>
+                <p>Search donors or request blood.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h3>Save Lives</h3>
+                <p>Connect, donate, and make a difference.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Donors Section -->
+<section class="container mb-5">
+    <h2 class="text-center mb-4" style="color: #2c3e50;">
+        <i class="fas fa-users me-2"></i>Recent Verified Donors
+    </h2>
+    <div class="row g-4">
+        {% for donor in recent_donors %}
+        <div class="col-md-2">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    {% if donor.image_file == 'default.jpg' %}
+                        <img src="https://ui-avatars.com/api/?background=random&name={{ donor.name }}&size=100" 
+                             class="rounded-circle mb-3" alt="{{ donor.name }}" style="width: 80px; height: 80px; object-fit: cover;">
+                    {% else %}
+                        <img src="{{ url_for('uploaded_file', filename=donor.image_file) }}" 
+                             class="rounded-circle mb-3" alt="{{ donor.name }}" style="width: 80px; height: 80px; object-fit: cover;">
+                    {% endif %}
+                    <h6 class="card-title fw-bold">{{ donor.name }}</h6>
+                    <p class="text-danger fw-bold">{{ donor.blood_group }}</p>
+                    <p class="text-muted small">{{ donor.district }}</p>
+                    <a href="{{ url_for('view_profile', user_id=donor.id) }}" class="btn btn-sm btn-outline-danger">
+                        View
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <i class="fas fa-info-circle me-2"></i>
+                Be the first verified donor! <a href="{{ url_for('register') }}" class="alert-link">Register now</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+        <a href="{{ url_for('donors') }}" class="btn btn-outline-danger">
+            View All Donors <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+    </div>
+</section>
+{% endblock %}

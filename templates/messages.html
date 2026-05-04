@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Messages - {{ settings.site_name if settings else 'BloodOra' }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0"><i class="fas fa-envelope me-2"></i>My Messages</h4>
+            </div>
+            <div class="card-body">
+                <!-- Stats -->
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h3 class="text-danger">{{ unread_count }}</h3>
+                                <p class="mb-0">Unread Messages</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h3 class="text-primary">{{ sent|length }}</h3>
+                                <p class="mb-0">Sent Messages</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h3 class="text-success">{{ received|length }}</h3>
+                                <p class="mb-0">Received Messages</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <ul class="nav nav-tabs mb-3" id="messageTabs" role="tablist">
+                    <li class="nav-item">
+                        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#inbox">
+                            <i class="fas fa-inbox me-2"></i>Inbox
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#sent">
+                            <i class="fas fa-paper-plane me-2"></i>Sent
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <!-- Inbox -->
+                    <div class="tab-pane fade show active" id="inbox">
+                        <div class="d-flex justify-content-between mb-3">
+                            <h5>Inbox</h5>
+                            <a href="{{ url_for('send_message') }}" class="btn btn-danger">
+                                <i class="fas fa-plus me-2"></i>New Message
+                            </a>
+                        </div>
+                        
+                        {% if received %}
+                            <div class="list-group">
+                                {% for msg in received %}
+                                <a href="{{ url_for('read_message', message_id=msg.id) }}" 
+                                   class="list-group-item list-group-item-action {% if not msg.is_read %}list-group-item-warning{% endif %}">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">
+                                            {% if not msg.is_read %}<i class="fas fa-circle text-danger me-2" style="font-size: 0.5rem;"></i>{% endif %}
+                                            {{ msg.subject }}
+                                        </h6>
+                                        <small>{{ msg.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                                    </div>
+                                    <p class="mb-1 text-muted">{{ msg.content[:100] }}{% if msg.content|length > 100 %}...{% endif %}</p>
+                                    <small>From: {% if msg.sender %}{{ msg.sender.name }}{% else %}Admin{% endif %}</small>
+                                </a>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="text-center py-5">
+                                <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+                                <h5>No messages yet</h5>
+                                <p class="text-muted">Start by sending a message to someone!</p>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Sent -->
+                    <div class="tab-pane fade" id="sent">
+                        <h5 class="mb-3">Sent Messages</h5>
+                        {% if sent %}
+                            <div class="list-group">
+                                {% for msg in sent %}
+                                <div class="list-group-item">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">{{ msg.subject }}</h6>
+                                        <small>{{ msg.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                                    </div>
+                                    <p class="mb-1 text-muted">{{ msg.content[:100] }}{% if msg.content|length > 100 %}...{% endif %}</p>
+                                    <small>To: {% if msg.recipient %}{{ msg.recipient.name }}{% else %}Admin{% endif %}</small>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="text-center py-5">
+                                <i class="fas fa-paper-plane fa-4x text-muted mb-3"></i>
+                                <h5>No sent messages</h5>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

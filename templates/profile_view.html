@@ -1,0 +1,356 @@
+{% extends "base.html" %}
+{% block title %}{{ user.name }} - Profile{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --blood-red: #e31b23;
+        --blood-red-dark: #b3161c;
+        --soft-bg: #f8f9fa;
+        --glass-white: rgba(255, 255, 255, 0.98);
+        --text-main: #32325d;
+        --text-muted: #6b7c93;
+    }
+
+    /* Page Setup */
+    .profile-page-wrapper {
+        background-color: #f6f9fc;
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    /* Header Card */
+    .profile-header-card {
+        border: none;
+        border-radius: 24px;
+        background: linear-gradient(135deg, var(--blood-red) 0%, #a81116 100%);
+        color: white;
+        overflow: hidden;
+        margin-top: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 15px 35px rgba(227, 27, 35, 0.2);
+        position: relative;
+    }
+
+    .profile-header-card::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+    }
+
+    .profile-img-container {
+        position: relative;
+        display: inline-block;
+        padding: 6px;
+        background: rgba(255, 255, 255, 0.25);
+        border-radius: 50%;
+        transition: transform 0.3s ease;
+    }
+
+    .profile-img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid white;
+        background: white;
+    }
+
+    /* Info Cards */
+    .info-card {
+        border: none;
+        border-radius: 20px;
+        background: white;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+        height: 100%;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0,0,0,0.02);
+    }
+
+    .info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .section-title {
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        color: var(--blood-red);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid #f1f4f8;
+        padding-bottom: 10px;
+    }
+
+    .info-item {
+        margin-bottom: 1.25rem;
+    }
+
+    .info-label {
+        color: var(--text-muted);
+        font-weight: 600;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+    }
+
+    .info-value {
+        color: var(--text-main);
+        font-weight: 600;
+        font-size: 1.05rem;
+    }
+
+    /* Badges & Pills */
+    .blood-badge {
+        padding: 8px 18px;
+        border-radius: 12px;
+        font-size: 1.4rem;
+        font-weight: 900;
+        color: var(--blood-red) !important;
+        background: white;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .status-pill {
+        padding: 8px 16px;
+        border-radius: 10px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        backdrop-filter: blur(5px);
+    }
+
+    .pill-available { background: rgba(255, 255, 255, 0.2); color: #fff; }
+    .pill-unavailable { background: rgba(0, 0, 0, 0.1); color: rgba(255,255,255,0.8); }
+    .pill-verified { background: #45aaf2; color: white; }
+
+    /* Buttons */
+    .contact-btn {
+        border-radius: 14px;
+        padding: 14px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        text-decoration: none;
+        border: none;
+    }
+
+    .btn-call { background: #2dce89; color: white; box-shadow: 0 4px 15px rgba(45, 206, 137, 0.3); }
+    .btn-call:hover { background: #26af74; transform: translateY(-2px); color: white; }
+    
+    .btn-email { background: #5e72e4; color: white; box-shadow: 0 4px 15px rgba(94, 114, 228, 0.3); }
+    .btn-email:hover { background: #324cdd; transform: translateY(-2px); color: white; }
+
+    .btn-msg { background: #f6f9fc; color: var(--blood-red); border: 2px solid var(--blood-red); }
+    .btn-msg:hover { background: var(--blood-red); color: white; transform: translateY(-2px); }
+
+    .sticky-sidebar {
+        position: sticky;
+        top: 2rem;
+    }
+
+    .sub-section-divider {
+        height: 1px;
+        background: #f1f4f8;
+        margin: 1rem 0 2rem 0;
+    }
+
+    @media (max-width: 768px) {
+        .profile-img {
+            width: 120px;
+            height: 120px;
+        }
+        .display-6 {
+            font-size: 1.8rem;
+        }
+        .sticky-sidebar {
+            position: static;
+        }
+    }
+</style>
+
+<div class="profile-page-wrapper">
+    <div class="container py-2">
+        <!-- Header Section -->
+        <div class="profile-header-card p-4 p-md-5">
+            <div class="row align-items-center">
+                <div class="col-md-auto text-center mb-4 mb-md-0">
+                    <div class="profile-img-container">
+                        {% if user.image_file == 'default.jpg' %}
+                            <img src="https://ui-avatars.com/api/?background=ffffff&color=e31b23&bold=true&name={{ user.name }}&size=200" 
+                                 class="profile-img" alt="{{ user.name }}">
+                        {% else %}
+                            <img src="{{ url_for('uploaded_file', filename=user.image_file) }}" 
+                                 class="profile-img" alt="{{ user.name }}">
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-md text-center text-md-start ps-md-4">
+                    <div class="d-flex flex-wrap justify-content-center justify-content-md-start align-items-center gap-3 mb-3">
+                        <h1 class="display-6 fw-bold mb-0">{{ user.name }}</h1>
+                        <span class="badge blood-badge">{{ user.blood_group }}</span>
+                    </div>
+                    <p class="lead mb-4 opacity-90 fw-medium">
+                        <i class="fas fa-map-marker-alt me-2"></i>{{ user.district }}, {{ user.division }}
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2">
+                        {% if user.can_donate %}
+                            <div class="status-pill pill-available">
+                                <i class="fas fa-check-circle me-2"></i>Ready to Donate
+                            </div>
+                        {% else %}
+                            <div class="status-pill pill-unavailable">
+                                <i class="fas fa-clock me-2"></i>On Cooldown
+                            </div>
+                        {% endif %}
+                        
+                        {% if user.is_verified %}
+                            <div class="status-pill pill-verified">
+                                <i class="fas fa-user-shield me-2"></i>Verified
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left Column: Unified Information Card -->
+            <div class="col-lg-8">
+                <div class="info-card p-4 p-md-5">
+                    <!-- Identity Section -->
+                    <h5 class="section-title">
+                        <i class="fas fa-id-card"></i> Profile Details
+                    </h5>
+                    <div class="row mb-4">
+                        <div class="col-sm-6 info-item">
+                            <div class="info-label">Full Name</div>
+                            <div class="info-value">{{ user.name }}</div>
+                        </div>
+                        <div class="col-sm-6 info-item">
+                            <div class="info-label">Age & Birth</div>
+                            <div class="info-value">
+                                {{ user.age }} Years
+                                {% if user.date_of_birth %}
+                                    <span class="text-muted fw-normal" style="font-size: 0.9rem">({{ user.date_of_birth.strftime('%b %d, %Y') }})</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% if user.birth_certificate_number %}
+                        <div class="col-sm-6 info-item">
+                            <div class="info-label">Birth Certificate</div>
+                            <div class="info-value text-monospace">{{ user.birth_certificate_number }}</div>
+                        </div>
+                        {% endif %}
+                        <div class="col-sm-6 info-item">
+                            <div class="info-label">Blood Group</div>
+                            <div class="info-value text-danger">
+                                <i class="fas fa-tint me-1"></i>{{ user.blood_group }} Positive
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sub-section-divider"></div>
+
+                    <!-- Address Section -->
+                    <h5 class="section-title">
+                        <i class="fas fa-map-marked-alt"></i> Location Information
+                    </h5>
+                    <div class="row">
+                        <div class="col-sm-4 info-item">
+                            <div class="info-label">Division</div>
+                            <div class="info-value">{{ user.division or 'Not Specified' }}</div>
+                        </div>
+                        <div class="col-sm-4 info-item">
+                            <div class="info-label">District</div>
+                            <div class="info-value">{{ user.district or 'Not Specified' }}</div>
+                        </div>
+                        <div class="col-sm-4 info-item">
+                            <div class="info-label">Upazila</div>
+                            <div class="info-value">{{ user.upazila or 'Not Specified' }}</div>
+                        </div>
+                        <div class="col-sm-4 info-item">
+                            <div class="info-label">Union / Area</div>
+                            <div class="info-value">{{ user.union or 'N/A' }}</div>
+                        </div>
+                        <div class="col-sm-8 info-item">
+                            <div class="info-label">Full Address / Holding</div>
+                            <div class="info-value">{{ user.address_holding or 'N/A' }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Sidebar Actions -->
+            <div class="col-lg-4">
+                <div class="sticky-sidebar">
+                    <div class="info-card p-4 border-top border-4 border-danger">
+                        <h5 class="section-title">
+                            <i class="fas fa-paper-plane"></i> Get in Touch
+                        </h5>
+                        
+                        {% if current_user.is_authenticated %}
+                            <div class="d-grid gap-3">
+                                <a href="tel:{{ user.phone }}" class="contact-btn btn-call">
+                                    <i class="fas fa-phone-alt"></i> Call Donor
+                                </a>
+                                <a href="mailto:{{ user.email }}" class="contact-btn btn-email">
+                                    <i class="fas fa-envelope"></i> Send Email
+                                </a>
+                                <a href="{{ url_for('send_message') }}?to={{ user.email }}" class="contact-btn btn-msg">
+                                    <i class="fas fa-comment-medical"></i> Chat Privately
+                                </a>
+                            </div>
+                            
+                            <div class="mt-4 p-3 rounded-3 bg-light border border-dashed">
+                                <div class="d-flex gap-3">
+                                    <i class="fas fa-user-lock text-success mt-1"></i>
+                                    <p class="small text-muted mb-0">
+                                        Donor contact info is shared only with verified members. Please be respectful when calling.
+                                    </p>
+                                </div>
+                            </div>
+                        {% else %}
+                            <div class="text-center py-4">
+                                <div class="mb-3">
+                                    <span class="fa-stack fa-2x">
+                                        <i class="fas fa-circle fa-stack-2x text-light"></i>
+                                        <i class="fas fa-lock fa-stack-1x text-muted"></i>
+                                    </span>
+                                </div>
+                                <h6 class="fw-bold">Contact Protected</h6>
+                                <p class="small text-muted mb-4">Please log in to view the phone number and contact this donor.</p>
+                                <a href="{{ url_for('login') }}" class="btn btn-danger w-100 rounded-pill py-2">
+                                    Sign In to View
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Donation History Placeholder -->
+                    <div class="info-card p-4 mt-4 bg-light border-0 shadow-none">
+                        <div class="d-flex align-items-center gap-2 text-muted mb-2">
+                            <i class="fas fa-history"></i>
+                            <span class="small fw-bold text-uppercase">Activity</span>
+                        </div>
+                        <p class="small mb-0">Member since {{ user.date_joined.strftime('%Y') if user.date_joined else '2026' }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

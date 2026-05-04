@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% block title %}Checkout - BloodOra{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4"><i class="fas fa-credit-card"></i> Checkout</h2>
+    
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i> 
+        <strong>🚚 Home Delivery Available ONLY in Kalai Upazila!</strong><br>
+        <small>Currently, we only deliver in কলাই উপজেলা. Delivery charge: ৳10</small>
+    </div>
+    
+    <form method="POST" enctype="multipart/form-data">
+        <div class="row">
+            <div class="col-md-8">
+                <!-- Delivery Information -->
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Delivery Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Delivery Address *</label>
+                            <textarea name="delivery_address" class="form-control" rows="3" required>{{ user_address.address }}</textarea>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Division *</label>
+                                <select name="division" class="form-select" required>
+                                    <option value="">Select Division</option>
+                                    <option value="Rajshahi" {% if user_address.division == 'Rajshahi' %}selected{% endif %}>Rajshahi</option>
+                                    <option value="Dhaka" {% if user_address.division == 'Dhaka' %}selected{% endif %}>Dhaka</option>
+                                    <option value="Chittagong" {% if user_address.division == 'Chittagong' %}selected{% endif %}>Chittagong</option>
+                                    <option value="Khulna" {% if user_address.division == 'Khulna' %}selected{% endif %}>Khulna</option>
+                                    <option value="Barisal" {% if user_address.division == 'Barisal' %}selected{% endif %}>Barisal</option>
+                                    <option value="Sylhet" {% if user_address.division == 'Sylhet' %}selected{% endif %}>Sylhet</option>
+                                    <option value="Rangpur" {% if user_address.division == 'Rangpur' %}selected{% endif %}>Rangpur</option>
+                                    <option value="Mymensingh" {% if user_address.division == 'Mymensingh' %}selected{% endif %}>Mymensingh</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">District *</label>
+                                <select name="district" class="form-select" required>
+                                    <option value="">Select District</option>
+                                    <option value="Joypurhat" {% if user_address.district == 'Joypurhat' %}selected{% endif %}>Joypurhat</option>
+                                    <option value="Rajshahi" {% if user_address.district == 'Rajshahi' %}selected{% endif %}>Rajshahi</option>
+                                    <option value="Bogura" {% if user_address.district == 'Bogura' %}selected{% endif %}>Bogura</option>
+                                    <option value="Naogaon" {% if user_address.district == 'Naogaon' %}selected{% endif %}>Naogaon</option>
+                                    <option value="Natore" {% if user_address.district == 'Natore' %}selected{% endif %}>Natore</option>
+                                    <option value="Chapainawabganj" {% if user_address.district == 'Chapainawabganj' %}selected{% endif %}>Chapainawabganj</option>
+                                    <option value="Pabna" {% if user_address.district == 'Pabna' %}selected{% endif %}>Pabna</option>
+                                    <option value="Sirajganj" {% if user_address.district == 'Sirajganj' %}selected{% endif %}>Sirajganj</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Upazila *</label>
+                                <select name="upazila" class="form-select" required id="upazila">
+                                    <option value="">Select Upazila</option>
+                                    <option value="Kalai" {% if user_address.upazila == 'Kalai' %}selected{% endif %}>কলাই (Kalai) - ✅ Delivery Available</option>
+                                    <option value="Joypurhat Sadar" {% if user_address.upazila == 'Joypurhat Sadar' %}selected{% endif %}>Joypurhat Sadar - ❌ No Delivery</option>
+                                    <option value="Akkelpur" {% if user_address.upazila == 'Akkelpur' %}selected{% endif %}>Akkelpur - ❌ No Delivery</option>
+                                    <option value="Khetlal" {% if user_address.upazila == 'Khetlal' %}selected{% endif %}>Khetlal - ❌ No Delivery</option>
+                                    <option value="Panchbibi" {% if user_address.upazila == 'Panchbibi' %}selected{% endif %}>Panchbibi - ❌ No Delivery</option>
+                                </select>
+                                <small class="text-danger" id="deliveryWarning" style="display: none;">
+                                    ⚠️ Delivery only available in Kalai!
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Payment Method -->
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Payment Method</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment_method" 
+                                       value="bKash" id="bkash" 
+                                       {% if user_payment_methods.bkash %}checked{% endif %}>
+                                <label class="form-check-label" for="bkash">
+                                    <i class="fas fa-mobile-alt"></i> bKash
+                                </label>
+                            </div>
+                            <div id="bkash-details" class="mt-2 ms-4" style="display: none;">
+                                <div class="alert alert-info">
+                                    <strong>Send Money to:</strong> {{ gateway_numbers.bkash }}
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label">Your bKash Number:</label>
+                                    <input type="text" name="bkash_number" class="form-control" 
+                                           placeholder="017XXXXXXXX" 
+                                           value="{{ user_payment_methods.bkash or '' }}">
+                                    <small class="text-muted">Your saved number will be used for future orders</small>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label">Transaction ID (TrxID):</label>
+                                    <input type="text" name="transaction_id" class="form-control" 
+                                           placeholder="Enter transaction ID">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment_method" 
+                                       value="Nagad" id="nagad"
+                                       {% if user_payment_methods.nagad %}checked{% endif %}>
+                                <label class="form-check-label" for="nagad">
+                                    <i class="fas fa-mobile-alt"></i> Nagad
+                                </label>
+                            </div>
+                            <div id="nagad-details" class="mt-2 ms-4" style="display: none;">
+                                <div class="alert alert-info">
+                                    <strong>Send Money to:</strong> {{ gateway_numbers.nagad }}
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label">Your Nagad Number:</label>
+                                    <input type="text" name="nagad_number" class="form-control" 
+                                           placeholder="018XXXXXXXX" 
+                                           value="{{ user_payment_methods.nagad or '' }}">
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label">Transaction ID (TrxID):</label>
+                                    <input type="text" name="transaction_id" class="form-control" 
+                                           placeholder="Enter transaction ID">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment_method" 
+                                       value="Cash on Delivery" id="cod" checked>
+                                <label class="form-check-label" for="cod">
+                                    <i class="fas fa-money-bill-wave"></i> Cash on Delivery
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-warning">
+                            <i class="fas fa-info-circle"></i> 
+                            <strong>Note:</strong> For mobile payments, send money to the number shown above. 
+                            After payment, enter your transaction ID. Admin will confirm your order.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <!-- Order Summary -->
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Order Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        {% for item in cart_items %}
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>{{ item.product.name }} x {{ item.quantity }}</span>
+                            <span>৳{{ "%.2f"|format(item.subtotal) }}</span>
+                        </div>
+                        {% endfor %}
+                        
+                        <hr>
+                        
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal:</span>
+                            <span>৳{{ "%.2f"|format(subtotal) }}</span>
+                        </div>
+                        
+                        <!-- Delivery Charge -->
+                        <div class="d-flex justify-content-between mb-2 text-success">
+                            <span>Delivery Charge (Kalai):</span>
+                            <span>৳{{ "%.2f"|format(delivery_charge) }}</span>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mb-3">
+                            <strong class="h5">Total:</strong>
+                            <strong class="h4 text-primary">৳{{ "%.2f"|format(total) }}</strong>
+                        </div>
+                        
+                        <small class="text-muted d-block mb-3">
+                            <i class="fas fa-info-circle"></i> 
+                            Delivery charge is ৳10 only for Kalai area.
+                        </small>
+                        
+                        <button type="submit" class="btn btn-success w-100 btn-lg">
+                            <i class="fas fa-check-circle"></i> Confirm Order
+                        </button>
+                        <a href="{{ url_for('cart') }}" class="btn btn-outline-secondary w-100 mt-2">
+                            <i class="fas fa-arrow-left"></i> Back to Cart
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+// Payment method details show/hide
+document.querySelectorAll('input[name="payment_method"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        // Hide all details
+        document.querySelectorAll('[id$="-details"]').forEach(div => {
+            div.style.display = 'none';
+        });
+        
+        // Show selected payment method details
+        const selectedDetails = document.getElementById(this.value.toLowerCase() + '-details');
+        if (selectedDetails) {
+            selectedDetails.style.display = 'block';
+        }
+    });
+});
+
+// Initialize - show selected payment method
+document.querySelector('input[name="payment_method"]:checked').dispatchEvent(new Event('change'));
+
+// Delivery location check
+document.getElementById('upazila').addEventListener('change', function() {
+    const selected = this.value.toLowerCase();
+    const warning = document.getElementById('deliveryWarning');
+    
+    if (selected.includes('kalai') || selected.includes('কলাই')) {
+        warning.style.display = 'none';
+    } else {
+        warning.style.display = 'block';
+        alert('⚠️ Sorry! Home delivery is currently ONLY available in Kalai Upazila.');
+    }
+});
+</script>
+{% endblock %}
